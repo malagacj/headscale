@@ -1,0 +1,14 @@
+services:
+  headscale:
+    image: headscale/headscale:latest
+    container_name: headscale
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"      # Headscale API (optional, admin use only)
+      - "3478:3478/udp"           # STUN
+    volumes:
+      - ./data:/var/lib/headscale
+      - ./config:/etc/headscale
+    command: serve
+
+#docker run --name headscale -d -v $(pwd)/headscale/config.yaml:/etc/headscale/config.yaml -v $(pwd)/headscale/data:/var/lib/headscale -p 8080:8080 -p 50443:50443 headscale/headscale:latest serve
